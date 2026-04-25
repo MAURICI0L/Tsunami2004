@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronología Tsunami 2004</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://umap.openstreetmap.fr"> <style></style>
+  <style>
+    :root {
+      --bg-profundo: #01040a;
+      --card-bg: #0d1117;
+      --acento: #4cc9f0;
+      --texto: #f8fafc;
+      --texto-gris: #94a3b8;
+      --rojo-alerta: #ff4d4d; 
+    }
+
+    /* BARRA DE PROGRESO */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 10000;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--acento);
+      width: 0%;
+      box-shadow: 0 0 15px var(--acento), 0 0 5px white;
+      transition: width 0.1s ease-out;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-profundo);
+      color: var(--texto);
+      line-height: 1.7;
+    }
+
+    header {
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(rgba(1, 4, 10, 0.7), var(--bg-profundo)), 
+                  url('Imagenes/0-Header.png') center/cover no-repeat;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 8vw, 4rem);
+      font-style: italic;
+      margin: 0;
+      font-weight: 700;
+      background: linear-gradient(to bottom, #ffffff, var(--texto-gris));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ESTILO VISUAL PARA LA INSTRUCCIÓN ORIGINAL */
+    .scroll-hint {
+      margin-top: 2rem;
+      color: var(--acento);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      animation: breathe 2.5s infinite ease-in-out;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.4; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(5px); }
+    }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+    .chapter {
+      background: var(--card-bg);
+      margin-bottom: 5rem;
+      padding: clamp(1.5rem, 5vw, 3.5rem);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+    }
+
+    /* Suavizado de revelado solicitado */
+    .chapter > h2, .chapter > p, .chapter > iframe, .chapter > .data-viz {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chapter.reveal > h2, .chapter.reveal > p, .chapter.reveal > iframe, .chapter.reveal > .data-viz {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chapter h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      color: var(--acento);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .chapter h2::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--acento), transparent);
+    }
+
+    .chapter strong { color: #fff; font-weight: 600; }
+    .chapter h2 + p > strong:first-child { color: var(--rojo-alerta); }
+
+    .map-frame {background-color: #0d1117; width: 100%; height: 500px; border-radius: 16px; border: 1px solid #30363d; margin: 2rem 0; }
+
+    .parallax-separator {
+      width: 100%; min-height: 250px; margin: 2.5rem 0;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background-attachment: fixed; background-position: center; background-size: cover;
+      border-radius: 16px;
+    }
+    .parallax-separator::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); }
+    .parallax-content { 
+      position: relative; z-index: 1; color: white; text-align: center; font-style: italic; 
+      font-family: 'Playfair Display', serif; 
+      font-size: clamp(1.1rem, 4vw, 1.5rem); 
+      padding: 2rem; 
+    }
+
+    .banner-1 { background-image: url('Imagenes/1-Banner.png'); }
+    .banner-2 { background-image: url('Imagenes/2-Banner.png'); }
+    .banner-3 { background-image: url('Imagenes/3-Banner.png'); }
+    .banner-4 { background-image: url('Imagenes/4-Banner.png'); }
+    .banner-5 { background-image: url('Imagenes/5-Banner.png'); }
+    .banner-6 { background-image: url('Imagenes/6-Banner.png'); }
+    .banner-7 { background-image: url('Imagenes/7-Banner.png'); }
+
+    .data-viz { width: 100%; height: auto; border-radius: 12px; display: block; }
+
+    @media (max-width: 768px) {
+      main { padding: 1rem; }
+      .map-frame { height: 350px; }
+      .parallax-separator { background-attachment: scroll; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+  <header>
+    <h1>Un temblor que sacudió el océano</h1>
+    <p>26 de diciembre de 2004. Una catástrofe sin precedentes estremeció al mundo y dejó una huella imborrable en la historia de la humanidad.</p>
+    <p class="scroll-hint">Desplázate hacia abajo para seguir la historia.</p>
+  </header>
+
+  <main>
+    <section class="chapter">
+      <h2>Epicentro</h2>
+      <p><strong>26 de diciembre de 2004 - 07:58 hs hora local en Indonesia</strong></p>
+      <p>A 30 km de profundidad bajo el océano Índico, frente a la costa de Sumatra, el fondo marino asciende 15 metros en cuestión de segundos. La fractura se propaga a lo largo de <strong>1.300 km</strong> (similar a la longitud de Italia de norte a sur). El terremoto duró <strong>10 minutos</strong>, cuando en un sismo típico varía entre 10 y 60 segundos. En ese instante, <strong>30 km³ de agua</strong> comienzan a desplazarse en todas direcciones a <strong>800 km/h</strong> (la velocidad de un avión de pasajeros). Con una magnitud de 9.1, fue uno de los terremotos más poderosos jamás registrados.</p>
+      <iframe class="map-frame" src="https://umap.openstreetmap.fr/es/map/tsunami2004_1391802?scaleControl=true&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=false&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=false&onLoadPanel=none&captionBar=false&captionMenus=true&fullscreenControl=true&fitBounds=false#3/2/75" allowfullscreen loading="lazy"></iframe>
+      <div class="parallax-separator banner-1"><div class="parallax-content">¿Cómo dimensionar la energía liberada por el terremoto? A continuación, una comparación que lo hace visible.</div></div>
+      <img src="Imagenes/1-Epicentro-Burbujas.png" class="data-viz" alt="Burbujas">
+    </section>
+
+    <section class="chapter">
+      <h2>Indonesia</h2>
+      <p><strong>26 de diciembre de 2004 - 08:20 hs</strong></p>
+      <p>A tan solo 57 km del epicentro, Indonesia fue el primer país al que llegó el tsunami. Las olas alcanzaron <strong>50,9 metros</strong> de altura (similar a la Estatua de la Libertad) y penetraron <strong>5 km</strong> tierra adentro.</p>
+      <iframe class="map-frame" src="https://umap.openstreetmap.fr/es/map/tsunami2004_1394311?scaleControl=true&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=false&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=false&onLoadPanel=none&captionBar=false&captionMenus=true&fullscreenControl=true&fitBounds=false#3/2/75" allowfullscreen loading="lazy"></iframe>
+      <div class="parallax-separator banner-2"><div class="parallax-content">¿Qué tan alto llegó el tsunami en cada país? Indonesia registró la ola más alta de todo el evento. Esta comparación muestra por qué fue el país más devastado.</div></div>
+      <img src="Imagenes/2-Indonesia-Comparacion.png" class="data-viz" alt="Alturas">
+    </section>
+
+    <section class="chapter">
+      <h2>Tailandia</h2>
+      <p><strong>26 de diciembre de 2004 - 09:00 hs</strong></p>
+      <p>Una hora después del terremoto, el tsunami alcanza la costa de Tailandia. El mar primero retrocede dejando el fondo marino al descubierto, muchos turistas y locales se acercan por curiosidad, y segundos después el agua regresa arrasando todo a su paso.</p>
+      <iframe class="map-frame" src="https://umap.openstreetmap.fr/es/map/tsunami2004_1394312?scaleControl=true&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=false&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=false&onLoadPanel=none&captionBar=false&captionMenus=true&fullscreenControl=true&fitBounds=false#3/2/75" allowfullscreen loading="lazy"></iframe>
+      <div class="parallax-separator banner-3"><div class="parallax-content">Tailandia era uno de los destinos turísticos más visitados del mundo. Esta gráfica muestra una particularidad única de este país respecto al resto de los afectados.</div></div>
+      <img src="Imagenes/3-Tailandia-Donut.png" class="data-viz" alt="Donut">
+    </section>
+
+    <section class="chapter">
+      <h2>Sri Lanka</h2>
+      <p><strong>26 de diciembre de 2004 - 10:00 hs</strong></p>
+      <p>Mientras las olas seguían propagándose por el océano Índico, Sri Lanka recibió un impacto inusual: el tsunami rodeó la isla completa y **golpeó ambas costas** casi al mismo tiempo, con olas de hasta 12,5 metros de altura.</p>
+      <iframe class="map-frame" src="https://umap.openstreetmap.fr/es/map/tsunami2004_1394313?scaleControl=true&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=false&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=false&onLoadPanel=none&captionBar=false&captionMenus=true&fullscreenControl=true&fitBounds=false#3/2/75" allowfullscreen loading="lazy"></iframe>
+      <div class="parallax-separator banner-4"><div class="parallax-content">Las olas rodearon la isla completa. Este mapa muestra la intensidad del impacto en cada punto de la costa, revelando dónde golpeó con más fuerza.</div></div>
+      <img src="Imagenes/4-SriLanka-HeatMap.png" class="data-viz" alt="HeatMap">
+    </section>
+
+    <section class="chapter">
+      <h2>India</h2>
+      <p><strong>26 de diciembre de 2004 - 10:30 hs</strong></p>
+      <p>A pesar de que Sri Lanka amortiguó parte del impacto del tsunami, éste golpea cientos de kilómetros de costa india. El impacto no fue uniforme ya que más del 80% de las víctimas se concentraron en una única ciudad costera (Nagapattinam).</p>
+      <iframe class="map-frame" src="https://umap.openstreetmap.fr/es/map/tsunami2004_1394314?scaleControl=true&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=false&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=false&onLoadPanel=none&captionBar=false&captionMenus=true&fullscreenControl=true&fitBounds=false#3/2/75" allowfullscreen loading="lazy"></iframe>
+      <div class="parallax-separator banner-5"><div class="parallax-content">El tsunami golpeó cientos de kilómetros de costa, pero no por igual. Este gráfico muestra la concentración de víctimas por zona, algunas áreas fueron devastadas mientras otras apenas fueron afectadas.</div></div>
+      <img src="Imagenes/5-India-TreeMap.png" class="data-viz" alt="TreeMap">
+    </section>
+
+    <section class="chapter">
+      <h2>Somalia</h2>
+      <p><strong>26 de diciembre de 2004 - 14:58 hs</strong></p>
+      <p>Siete horas después del terremoto, las olas llegaron a Somalia, estas habían recorrido más de 5.000 km y aún mantenían hasta 9,5 metros de altura. El país africano fue el más afectado. El océano Índico no tenía ningún sistema de alerta de tsunamis y cuando los primeros intentos de comunicación llegaron a África, las olas ya habían tocado tierra.</p>
+      <iframe class="map-frame" src="https://umap.openstreetmap.fr/es/map/tsunami2004_1394315?scaleControl=true&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=false&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=false&onLoadPanel=none&captionBar=false&captionMenus=true&fullscreenControl=true&fitBounds=false#3/2/75" allowfullscreen loading="lazy"></iframe>
+      <div class="parallax-separator banner-6"><div class="parallax-content">¿Hasta dónde puede llegar un tsunami sin perder su fuerza? Esta gráfica revela algo que pocos esperarían.</div></div>
+      <img src="Imagenes/6-Somalia-Puntos.png" class="data-viz" alt="Puntos">
+    </section>
+
+    <section class="chapter">
+      <h2>Balance</h2>
+      <p>En menos de 8 horas, el tsunami dejó <strong>227.898 muertos</strong> en 14 países. Indonesia, Sri Lanka, India y Tailandia concentraron la mayor parte de las víctimas. Los estudios posteriores revelaron que en las zonas más afectadas murieron cuatro veces más mujeres que hombres. En 2006, el mundo respondió creando el Sistema de Alerta Temprana del Océano Índico.</p>
+      <iframe class="map-frame" src="https://umap.openstreetmap.fr/es/map/tsunami2004_1394316?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=false&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=false&onLoadPanel=none&captionBar=false&captionMenus=true&fullscreenControl=true&fitBounds=false#2/5/45" allowfullscreen loading="eager"></iframe>
+      <div class="parallax-separator banner-7"><div class="parallax-content">Este mapa muestra la distribución de víctimas fatales, cuanto más oscuro el color, mayor fue el impacto humano.</div></div>
+      <div class="flourish-embed flourish-map" data-src="visualisation/28672889">
+    <script src="https://public.flourish.studio/resources/embed.js"></script>
+    <noscript>
+        <img src="https://public.flourish.studio/visualisation/28672889/thumbnail" width="100%" alt="map visualization" />
+    </noscript>
+      </div>
+      <p style="text-align: center;">El océano Índico volvió a la calma. Las costas se reconstruyeron. El mundo, sin embargo, nunca volvió a mirar el océano de la misma forma.</p>
+    </section>
+  </main>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById("progressBar").style.width = scrolled + "%";
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('reveal');
+        else entry.target.classList.remove('reveal');
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.chapter').forEach(chapter => observer.observe(chapter));
+  </script>
+</body>
+</html>
